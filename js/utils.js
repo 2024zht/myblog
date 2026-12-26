@@ -208,7 +208,7 @@ const anzhiyu = {
         }
       });
 
-      if (!window.fancyboxRun) {
+      if (!window.fancyboxRun && typeof Fancybox !== "undefined") {
         Fancybox.bind("[data-fancybox]", {
           Hash: false,
           Thumbs: {
@@ -740,7 +740,7 @@ const anzhiyu = {
   },
   // 取消加载动画
   hideLoading: function () {
-    document.getElementById("loading-box").classList.add("loaded");
+    document.getElementById("loading-box")?.classList.add("loaded");
   },
   // 将音乐缓存播放
   cacheAndPlayMusic() {
@@ -1151,7 +1151,7 @@ const anzhiyu = {
 
   // 创建二维码
   qrcodeCreate: function () {
-    if (document.getElementById("qrcode")) {
+    if (document.getElementById("qrcode") && typeof QRCode !== "undefined") {
       document.getElementById("qrcode").innerHTML = "";
       var qrcode = new QRCode(document.getElementById("qrcode"), {
         text: window.location.href,

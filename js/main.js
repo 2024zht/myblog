@@ -1171,7 +1171,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cards.forEach((card, index) => {
         card.classList.remove("card-reveal-visible", "card-reveal-finished");
         card.classList.add("card-reveal");
-        card.style.setProperty("--card-reveal-delay", `${index * 150}ms`);
+        card.style.setProperty("--card-reveal-delay", `${index * 70}ms`);
       });
     };
     const finishReveal = event => {

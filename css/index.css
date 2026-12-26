@@ -10815,8 +10815,88 @@ h1.page-title + .tag-cloud-list {
 }
 #page-header.full_page {
   height: 100vh;
-  background-attachment: fixed;
+  height: 100svh;
   border-radius: 0;
+  background: linear-gradient(#77c5ec, #fff6dc 64%, #7fc7bb);
+}
+season-landscape, season-landscape canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+season-landscape {
+  overflow: hidden;
+}
+#page-header .season-picker {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 12;
+  display: flex;
+  padding: 4px;
+  gap: 2px;
+  pointer-events: auto;
+  border-radius: 32px;
+  background: rgba(19, 42, 55, .56);
+  border: 1px solid #ffffff66;
+  backdrop-filter: blur(12px);
+}
+#page-header .season-picker button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: white;
+  cursor: pointer;
+}
+#page-header .season-picker button:hover {
+  background: #ffffff38;
+}
+#page-header .season-picker button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+#page-header .season-picker button[aria-pressed="true"] {
+  color: #203c40;
+  background: #fffdf5;
+}
+@media (max-width: 600px) {
+  #page-header .season-picker {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: max(56px, env(safe-area-inset-bottom));
+  }
+}
+season-landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13, 36, 57, .58), transparent 145px);
+}
+@media screen and (max-width: 768px) {
+  #page-header.full_page #site-title {
+    font-size: clamp(1.65rem, 8vw, 2.4rem) !important;
+  }
+  season-landscape::after {
+    background: none;
+  }
+}
+#page-header.full_page #site-info {
+  z-index: 3;
+  top: 46%;
+  transform: translateY(-50%);
+}
+#page-header.full_page #site-title {
+  color: white;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 5px #17425c80, 0 4px 24px #0b4766a8;
 }
 @media screen and (max-width: 768px) {
   #page-header #center-console + label i {
@@ -16523,13 +16603,6 @@ li.card-category-list-item {
 #vcomment textarea:focus {
   background-image: none;
 }
-.fireworks {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  pointer-events: none;
-}
 .medium-zoom-image--opened {
   z-index: 99999 !important;
   margin: 0 !important;
@@ -21499,57 +21572,18 @@ html.hide-aside .layout > div:first-child {
 }
 
 #aside-content .card-widget#card-wechat {
-  background: #57bd6a;
-  display: flex;
-  justify-content: center;
-  align-content: center;
-  padding: 0;
-  cursor: pointer;
-  border: none;
-  height: 110px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: var(--anzhiyu-card-bg);
 }
-[data-theme="dark"] #aside-content .card-widget#card-wechat {
-  background-color: #121121;
-  border: var(--style-border);
-}
-
-#flip-wrapper {
-  -webkit-perspective: 1000;
-  perspective: 1000;
-}
-
-#flip-wrapper {
-  position: relative;
-  width: 235px;
-  height: 110px;
-  z-index: 1;
-}
-#flip-content {
-  width: 100%;
-  height: 100%;
-  -webkit-transform-style: preserve-3d;
-  transform-style: preserve-3d;
-  transition: cubic-bezier(0, 0, 0, 1.29) 0.3s;
-}
-#aside-content #flip-wrapper #flip-content .face {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  background-size: 100%;
-}
-
-#aside-content #flip-wrapper #flip-content .back.face {
+#card-wechat img {
   display: block;
-  -webkit-transform: rotateY(180deg);
-  transform: rotateY(180deg);
-  box-sizing: border-box;
-  background-size: 100%;
-}
-#flip-wrapper:hover #flip-content {
-  -webkit-transform: rotateY(180deg);
-  transform: rotateY(180deg);
+  width: min(100%, 235px);
+  height: auto;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
 }
 
 /* 分类目录条、标签目录条 */
@@ -28757,4 +28791,9 @@ div#runtime {
     transform: none;
     transition: none;
   }
+}
+
+/* Disable fullscreen loading overlay */
+#loading-box {
+  display: none !important;
 }
